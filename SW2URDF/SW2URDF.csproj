@@ -329,6 +329,7 @@
     <Compile Include="Test\TestLogger.cs" />
     <Compile Include="Test\TestMathOps.cs" />
     <Compile Include="Test\TestPropertyManager.cs" />
+    <Compile Include="Test\TestSelectionSnapshot.cs" />
     <Compile Include="Test\TestROSFIles.cs" />
     <Compile Include="Test\TestSerialization.cs" />
     <Compile Include="Test\TestSWAttached.cs" />
@@ -369,6 +370,7 @@
     <Compile Include="URDFExport\CommonSwOperations.cs" />
     <Compile Include="URDFExport\ExportPropertyManagerExtension.cs" />
     <Compile Include="Utilities\MathOPS.cs" />
+    <Compile Include="Utilities\SelectionSnapshot.cs" />
     <Compile Include="SW\EventHandling.cs" />
     <Compile Include="UI\PartExportForm.cs">
       <SubType>Form</SubType>

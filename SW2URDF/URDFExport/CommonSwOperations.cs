@@ -77,16 +77,9 @@ namespace SW2URDF.URDFExport
             ModelDoc2 model, List<Component2> Components, int Mark = -1)
         {
             SelectionMgr selectionManager = model.SelectionManager;
-            Components.Clear();
-            for (int i = 0; i < selectionManager.GetSelectedObjectCount2(Mark); i++)
-            {
-                object obj = selectionManager.GetSelectedObject6(i + 1, Mark);
-                Component2 comp = (Component2)obj;
-                if (comp != null)
-                {
-                    Components.Add(comp);
-                }
-            }
+            SelectionSnapshot.Read(Components,
+                () => selectionManager.GetSelectedObjectCount2(Mark),
+                index => selectionManager.GetSelectedObject6(index, Mark) as Component2);
         }
 
         //finds all the hidden components, which will be added to a new display state. Also

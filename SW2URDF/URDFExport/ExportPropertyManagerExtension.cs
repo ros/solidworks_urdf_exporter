@@ -136,7 +136,20 @@ namespace SW2URDF.URDFExport
         // method saves the previously active node and fills in the property mananger with the new one
         public void SwitchActiveNodes(LinkNode node)
         {
-            SaveActiveNode();
+            // AfterSelect has already moved the highlight. Keep it on the link
+            // still shown in the editor if its selection cannot be captured.
+            if (previouslySelectedNode != null && previouslySelectedNode.TreeView == Tree)
+            {
+                try
+                {
+                    SaveActiveNode();
+                }
+                catch
+                {
+                    SelectNodeWithoutSaving(previouslySelectedNode);
+                    throw;
+                }
+            }
 
             Font fontRegular = new Font(Tree.Font, FontStyle.Regular);
             Font fontBold = new Font(Tree.Font, FontStyle.Bold);
@@ -146,17 +159,26 @@ namespace SW2URDF.URDFExport
             }
             FillPropertyManager(node);
 
-            //If this flag is set to true, it prevents this method from getting called again when
-            // changing the selected node
-            automaticallySwitched = true;
-
-            //Change the selected node to the argument node. This highlights the newly activated node
-            Tree.SelectedNode = node;
+            SelectNodeWithoutSaving(node);
 
             node.NodeFont = fontBold;
             node.Text = node.Text;
             previouslySelectedNode = node;
             CheckNodeComplete(node);
+        }
+
+        private void SelectNodeWithoutSaving(LinkNode node)
+        {
+            // Setting SelectedNode can synchronously raise AfterSelect again.
+            automaticallySwitched = true;
+            try
+            {
+                Tree.SelectedNode = node;
+            }
+            finally
+            {
+                automaticallySwitched = false;
+            }
         }
 
         // This method runs through first the child nodes of the selected node to see if there are
