@@ -110,6 +110,10 @@ namespace SW2URDF.URDFExport
         private const int ComputeJointKinematicsID = 29;
         private const int ComputeJointLimitsID = 30;
         private const int LoadedCSVFilenameID = 31;
+        private const int TextBoxJointNameID = 32;
+        private const int ComboBoxAxesID = 33;
+        private const int LabelJointTypeID = 34;
+        private const int ComboBoxJointTypeID = 35;
 
         #endregion class variables
 
@@ -414,7 +418,6 @@ namespace SW2URDF.URDFExport
                     (int)swPropertyManagerPageCloseReasons_e.swPropertyManagerPageClose_Cancel)
                 {
                     logger.Info("Configuration canceled");
-                    SaveActiveNode();
                 }
                 else if (Reason ==
                     (int)swPropertyManagerPageCloseReasons_e.swPropertyManagerPageClose_Okay)
@@ -471,8 +474,8 @@ namespace SW2URDF.URDFExport
 
         void IPropertyManagerPage2Handler9.OnSelectionboxListChanged(int Id, int Count)
         {
-            // Move focus to next selection box if right-mouse button pressed
-            PMPage.SetCursor((int)swPropertyManagerPageCursors_e.swPropertyManagerPageCursors_Advance);
+            // There is only one selection box. Do not call back into the page
+            // to advance the cursor while SOLIDWORKS is updating its list.
         }
 
         bool IPropertyManagerPage2Handler9.OnSubmitSelection(
@@ -754,7 +757,7 @@ namespace SW2URDF.URDFExport
             tip = "Enter the name of the joint";
             options = (int)swAddControlOptions_e.swControlOptions_Visible;
             PMTextBoxJointName = (PropertyManagerPageTextbox)PMGroup.AddControl2(
-                TextBoxLinkNameID, (short)(controlType), caption, (short)alignment, (int)options, tip);
+                TextBoxJointNameID, (short)(controlType), caption, (short)alignment, (int)options, tip);
 
             //Create the global origin coordinate sys label
             controlType = (int)swPropertyManagerPageControlType_e.swControlType_Label;
@@ -812,7 +815,7 @@ namespace SW2URDF.URDFExport
             alignment = (int)swPropertyManagerPageControlLeftAlign_e.swControlAlign_Indent;
             options = (int)swAddControlOptions_e.swControlOptions_Visible;
             PMComboBoxAxes = (PropertyManagerPageCombobox)PMGroup.AddControl2(
-                ComboBoxCoordSysID, (short)controlType, caption, (short)alignment, (int)options, tip);
+                ComboBoxAxesID, (short)controlType, caption, (short)alignment, (int)options, tip);
             PMComboBoxAxes.Style =
                 (int)swPropMgrPageComboBoxStyle_e.swPropMgrPageComboBoxStyle_EditBoxReadOnly;
 
@@ -823,7 +826,7 @@ namespace SW2URDF.URDFExport
             alignment = (int)swPropertyManagerPageControlLeftAlign_e.swControlAlign_LeftEdge;
             options = (int)swAddControlOptions_e.swControlOptions_Visible;
             PMLabelJointType = (PropertyManagerPageLabel)PMGroup.AddControl2(
-                LabelAxesID, (short)controlType, caption, (short)alignment, (int)options, tip);
+                LabelJointTypeID, (short)controlType, caption, (short)alignment, (int)options, tip);
 
             // Create pull down menu for joint type
             controlType = (int)swPropertyManagerPageControlType_e.swControlType_Combobox;
@@ -832,7 +835,7 @@ namespace SW2URDF.URDFExport
             alignment = (int)swPropertyManagerPageControlLeftAlign_e.swControlAlign_Indent;
             options = (int)swAddControlOptions_e.swControlOptions_Visible;
             PMComboBoxJointType = (PropertyManagerPageCombobox)PMGroup.AddControl2(
-                ComboBoxCoordSysID, (short)controlType, caption, (short)alignment, (int)options, tip);
+                ComboBoxJointTypeID, (short)controlType, caption, (short)alignment, (int)options, tip);
             PMComboBoxJointType.Style =
                 (int)swPropMgrPageComboBoxStyle_e.swPropMgrPageComboBoxStyle_EditBoxReadOnly;
             PMComboBoxJointType.AddItems(new string[] {
